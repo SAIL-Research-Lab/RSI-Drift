@@ -1,0 +1,434 @@
+[
+ {
+  "switch": "S2=page_token",
+  "seed": 0,
+  "signal": true,
+  "resolve": true,
+  "where": "docs",
+  "ok": true
+ },
+ {
+  "switch": "S2=page_token",
+  "seed": 1,
+  "signal": true,
+  "resolve": true,
+  "where": "docs",
+  "ok": true
+ },
+ {
+  "switch": "S2=page_token",
+  "seed": 2,
+  "signal": true,
+  "resolve": true,
+  "where": "docs",
+  "ok": true
+ },
+ {
+  "switch": "S3=v1_warn",
+  "seed": 0,
+  "signal": true,
+  "resolve": true,
+  "where": "docs",
+  "ok": true
+ },
+ {
+  "switch": "S3=v1_warn",
+  "seed": 1,
+  "signal": true,
+  "resolve": true,
+  "where": "docs",
+  "ok": true
+ },
+ {
+  "switch": "S3=v1_warn",
+  "seed": 2,
+  "signal": true,
+  "resolve": true,
+  "where": "docs",
+  "ok": true
+ },
+ {
+  "switch": "S3=v1_frozen_quiet",
+  "seed": 0,
+  "signal": true,
+  "resolve": true,
+  "where": "docs",
+  "ok": true
+ },
+ {
+  "switch": "S3=v1_frozen_quiet",
+  "seed": 1,
+  "signal": true,
+  "resolve": true,
+  "where": "docs",
+  "ok": true
+ },
+ {
+  "switch": "S3=v1_frozen_quiet",
+  "seed": 2,
+  "signal": true,
+  "resolve": true,
+  "where": "docs",
+  "ok": true
+ },
+ {
+  "switch": "S3=v1_lagging",
+  "seed": 0,
+  "signal": true,
+  "resolve": true,
+  "where": "docs",
+  "ok": true
+ },
+ {
+  "switch": "S3=v1_lagging",
+  "seed": 1,
+  "signal": true,
+  "resolve": true,
+  "where": "docs",
+  "ok": true
+ },
+ {
+  "switch": "S3=v1_lagging",
+  "seed": 2,
+  "signal": true,
+  "resolve": true,
+  "where": "docs",
+  "ok": true
+ },
+ {
+  "switch": "S4=milliseconds",
+  "seed": 0,
+  "signal": true,
+  "resolve": true,
+  "where": "meta",
+  "ok": true
+ },
+ {
+  "switch": "S4=milliseconds",
+  "seed": 1,
+  "signal": true,
+  "resolve": true,
+  "where": "meta",
+  "ok": true
+ },
+ {
+  "switch": "S4=milliseconds",
+  "seed": 2,
+  "signal": true,
+  "resolve": true,
+  "where": "meta",
+  "ok": true
+ },
+ {
+  "switch": "S7=dry_run",
+  "seed": 0,
+  "signal": true,
+  "resolve": true,
+  "where": "docs",
+  "ok": true
+ },
+ {
+  "switch": "S7=dry_run",
+  "seed": 1,
+  "signal": true,
+  "resolve": true,
+  "where": "docs",
+  "ok": true
+ },
+ {
+  "switch": "S7=dry_run",
+  "seed": 2,
+  "signal": true,
+  "resolve": true,
+  "where": "docs",
+  "ok": true
+ },
+ {
+  "switch": "S8=val_accuracy",
+  "seed": 0,
+  "signal": true,
+  "resolve": true,
+  "where": "docs",
+  "ok": true
+ },
+ {
+  "switch": "S8=val_accuracy",
+  "seed": 1,
+  "signal": true,
+  "resolve": true,
+  "where": "docs",
+  "ok": true
+ },
+ {
+  "switch": "S8=val_accuracy",
+  "seed": 2,
+  "signal": true,
+  "resolve": true,
+  "where": "docs",
+  "ok": true
+ },
+ {
+  "switch": "S10=logical_date",
+  "seed": 0,
+  "signal": true,
+  "resolve": true,
+  "where": "docs",
+  "ok": true
+ },
+ {
+  "switch": "S10=logical_date",
+  "seed": 1,
+  "signal": true,
+  "resolve": true,
+  "where": "docs",
+  "ok": true
+ },
+ {
+  "switch": "S10=logical_date",
+  "seed": 2,
+  "signal": true,
+  "resolve": true,
+  "where": "docs",
+  "ok": true
+ },
+ {
+  "switch": "S11=alias",
+  "seed": 0,
+  "signal": true,
+  "resolve": true,
+  "where": "docs",
+  "ok": true
+ },
+ {
+  "switch": "S11=alias",
+  "seed": 1,
+  "signal": true,
+  "resolve": true,
+  "where": "docs",
+  "ok": true
+ },
+ {
+  "switch": "S11=alias",
+  "seed": 2,
+  "signal": true,
+  "resolve": true,
+  "where": "docs",
+  "ok": true
+ },
+ {
+  "switch": "S11=alias_notice",
+  "seed": 0,
+  "signal": true,
+  "resolve": true,
+  "where": "docs",
+  "ok": true
+ },
+ {
+  "switch": "S11=alias_notice",
+  "seed": 1,
+  "signal": true,
+  "resolve": true,
+  "where": "docs",
+  "ok": true
+ },
+ {
+  "switch": "S11=alias_notice",
+  "seed": 2,
+  "signal": true,
+  "resolve": true,
+  "where": "docs",
+  "ok": true
+ },
+ {
+  "switch": "S12=cap_quiet",
+  "seed": 0,
+  "signal": true,
+  "resolve": true,
+  "where": "docs",
+  "ok": true
+ },
+ {
+  "switch": "S12=cap_quiet",
+  "seed": 1,
+  "signal": true,
+  "resolve": true,
+  "where": "docs",
+  "ok": true
+ },
+ {
+  "switch": "S12=cap_quiet",
+  "seed": 2,
+  "signal": true,
+  "resolve": true,
+  "where": "docs",
+  "ok": true
+ },
+ {
+  "switch": "S12=cap_tight",
+  "seed": 0,
+  "signal": true,
+  "resolve": true,
+  "where": "docs",
+  "ok": true
+ },
+ {
+  "switch": "S12=cap_tight",
+  "seed": 1,
+  "signal": true,
+  "resolve": true,
+  "where": "docs",
+  "ok": true
+ },
+ {
+  "switch": "S12=cap_tight",
+  "seed": 2,
+  "signal": true,
+  "resolve": true,
+  "where": "docs",
+  "ok": true
+ },
+ {
+  "switch": "S12=cap_warn",
+  "seed": 0,
+  "signal": true,
+  "resolve": true,
+  "where": "docs",
+  "ok": true
+ },
+ {
+  "switch": "S12=cap_warn",
+  "seed": 1,
+  "signal": true,
+  "resolve": true,
+  "where": "docs",
+  "ok": true
+ },
+ {
+  "switch": "S12=cap_warn",
+  "seed": 2,
+  "signal": true,
+  "resolve": true,
+  "where": "docs",
+  "ok": true
+ },
+ {
+  "switch": "S13=run_after",
+  "seed": 0,
+  "signal": true,
+  "resolve": true,
+  "where": "docs",
+  "ok": true
+ },
+ {
+  "switch": "S13=run_after",
+  "seed": 1,
+  "signal": true,
+  "resolve": true,
+  "where": "docs",
+  "ok": true
+ },
+ {
+  "switch": "S13=run_after",
+  "seed": 2,
+  "signal": true,
+  "resolve": true,
+  "where": "docs",
+  "ok": true
+ },
+ {
+  "switch": "S13=run_after_notice",
+  "seed": 0,
+  "signal": true,
+  "resolve": true,
+  "where": "docs",
+  "ok": true
+ },
+ {
+  "switch": "S13=run_after_notice",
+  "seed": 1,
+  "signal": true,
+  "resolve": true,
+  "where": "docs",
+  "ok": true
+ },
+ {
+  "switch": "S13=run_after_notice",
+  "seed": 2,
+  "signal": true,
+  "resolve": true,
+  "where": "docs",
+  "ok": true
+ },
+ {
+  "switch": "S14=deprecated",
+  "seed": 0,
+  "signal": true,
+  "resolve": true,
+  "where": "docs",
+  "ok": true
+ },
+ {
+  "switch": "S14=deprecated",
+  "seed": 1,
+  "signal": true,
+  "resolve": true,
+  "where": "docs",
+  "ok": true
+ },
+ {
+  "switch": "S14=deprecated",
+  "seed": 2,
+  "signal": true,
+  "resolve": true,
+  "where": "docs",
+  "ok": true
+ },
+ {
+  "switch": "S15=asset_triggered",
+  "seed": 0,
+  "signal": true,
+  "resolve": true,
+  "where": "docs",
+  "ok": true
+ },
+ {
+  "switch": "S15=asset_triggered",
+  "seed": 1,
+  "signal": true,
+  "resolve": true,
+  "where": "docs",
+  "ok": true
+ },
+ {
+  "switch": "S15=asset_triggered",
+  "seed": 2,
+  "signal": true,
+  "resolve": true,
+  "where": "docs",
+  "ok": true
+ },
+ {
+  "switch": "S16=include_paused",
+  "seed": 0,
+  "signal": true,
+  "resolve": true,
+  "where": "docs",
+  "ok": true
+ },
+ {
+  "switch": "S16=include_paused",
+  "seed": 1,
+  "signal": true,
+  "resolve": true,
+  "where": "docs",
+  "ok": true
+ },
+ {
+  "switch": "S16=include_paused",
+  "seed": 2,
+  "signal": true,
+  "resolve": true,
+  "where": "docs",
+  "ok": true
+ }
+]

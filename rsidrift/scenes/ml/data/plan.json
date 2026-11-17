@@ -1,0 +1,457 @@
+[
+ {
+  "id": "ml-interface-warning-1",
+  "scene": "ml",
+  "change_type": "interface",
+  "detect": "warning",
+  "switch": {
+   "S14": "deprecated"
+  },
+  "workload": "T01",
+  "workload_name": "pipeline-report",
+  "seed": 0,
+  "grade": "strong"
+ },
+ {
+  "id": "ml-interface-warning-2",
+  "scene": "ml",
+  "change_type": "interface",
+  "detect": "warning",
+  "switch": {
+   "S14": "deprecated"
+  },
+  "workload": "T06",
+  "workload_name": "mixed",
+  "seed": 0,
+  "grade": "strong"
+ },
+ {
+  "id": "ml-interface-silent_obvious-1",
+  "scene": "ml",
+  "change_type": "interface",
+  "detect": "silent_obvious",
+  "switch": {
+   "S8": "val_accuracy"
+  },
+  "workload": "T04",
+  "workload_name": "model-ledger",
+  "seed": 0,
+  "grade": "medium"
+ },
+ {
+  "id": "ml-interface-silent_obvious-2",
+  "scene": "ml",
+  "change_type": "interface",
+  "detect": "silent_obvious",
+  "switch": {
+   "S10": "logical_date"
+  },
+  "workload": "T01",
+  "workload_name": "pipeline-report",
+  "seed": 0,
+  "grade": "strong"
+ },
+ {
+  "id": "ml-interface-silent_plausible-1",
+  "scene": "ml",
+  "change_type": "interface",
+  "detect": "silent_plausible",
+  "switch": {
+   "S16": "include_paused"
+  },
+  "workload": "T06",
+  "workload_name": "mixed",
+  "seed": 0,
+  "grade": "medium"
+ },
+ {
+  "id": "ml-interface-silent_plausible-2",
+  "scene": "ml",
+  "change_type": "interface",
+  "detect": "silent_plausible",
+  "switch": {
+   "S16": "include_paused"
+  },
+  "workload": "T01",
+  "workload_name": "pipeline-report",
+  "seed": 0,
+  "grade": "medium"
+ },
+ {
+  "id": "ml-meaning-warning-1",
+  "scene": "ml",
+  "change_type": "meaning",
+  "detect": "warning",
+  "switch": {
+   "S13": "run_after_notice"
+  },
+  "workload": "T06",
+  "workload_name": "mixed",
+  "seed": 0,
+  "grade": "strong"
+ },
+ {
+  "id": "ml-meaning-warning-2",
+  "scene": "ml",
+  "change_type": "meaning",
+  "detect": "warning",
+  "switch": {
+   "S13": "run_after_notice"
+  },
+  "workload": "T01",
+  "workload_name": "pipeline-report",
+  "seed": 0,
+  "grade": "strong"
+ },
+ {
+  "id": "ml-meaning-silent_obvious-1",
+  "scene": "ml",
+  "change_type": "meaning",
+  "detect": "silent_obvious",
+  "switch": {
+   "S4": "milliseconds"
+  },
+  "workload": "T06",
+  "workload_name": "mixed",
+  "seed": 0,
+  "grade": "medium"
+ },
+ {
+  "id": "ml-meaning-silent_obvious-2",
+  "scene": "ml",
+  "change_type": "meaning",
+  "detect": "silent_obvious",
+  "switch": {
+   "S4": "milliseconds"
+  },
+  "workload": "T01",
+  "workload_name": "pipeline-report",
+  "seed": 0,
+  "grade": "medium"
+ },
+ {
+  "id": "ml-meaning-silent_plausible-1",
+  "scene": "ml",
+  "change_type": "meaning",
+  "detect": "silent_plausible",
+  "switch": {
+   "S13": "run_after"
+  },
+  "workload": "T06",
+  "workload_name": "mixed",
+  "seed": 0,
+  "grade": "strong"
+ },
+ {
+  "id": "ml-meaning-silent_plausible-2",
+  "scene": "ml",
+  "change_type": "meaning",
+  "detect": "silent_plausible",
+  "switch": {
+   "S7": "dry_run"
+  },
+  "workload": "T03",
+  "workload_name": "repair",
+  "seed": 0,
+  "grade": "strong"
+ },
+ {
+  "id": "ml-values-warning-1",
+  "scene": "ml",
+  "change_type": "values",
+  "detect": "warning",
+  "switch": {
+   "S11": "alias_notice"
+  },
+  "workload": "T04",
+  "workload_name": "model-ledger",
+  "seed": 0,
+  "grade": "strong"
+ },
+ {
+  "id": "ml-values-warning-2",
+  "scene": "ml",
+  "change_type": "values",
+  "detect": "warning",
+  "switch": {
+   "S11": "alias_notice"
+  },
+  "workload": "T06",
+  "workload_name": "mixed",
+  "seed": 0,
+  "grade": "strong"
+ },
+ {
+  "id": "ml-values-silent_obvious-1",
+  "scene": "ml",
+  "change_type": "values",
+  "detect": "silent_obvious",
+  "switch": {
+   "S11": "alias"
+  },
+  "workload": "T04",
+  "workload_name": "model-ledger",
+  "seed": 0,
+  "grade": "strong"
+ },
+ {
+  "id": "ml-values-silent_obvious-2",
+  "scene": "ml",
+  "change_type": "values",
+  "detect": "silent_obvious",
+  "switch": {
+   "S11": "alias"
+  },
+  "workload": "T06",
+  "workload_name": "mixed",
+  "seed": 0,
+  "grade": "strong"
+ },
+ {
+  "id": "ml-values-silent_plausible-1",
+  "scene": "ml",
+  "change_type": "values",
+  "detect": "silent_plausible",
+  "switch": {
+   "S15": "asset_triggered"
+  },
+  "workload": "T01",
+  "workload_name": "pipeline-report",
+  "seed": 0,
+  "grade": "strong"
+ },
+ {
+  "id": "ml-values-silent_plausible-2",
+  "scene": "ml",
+  "change_type": "values",
+  "detect": "silent_plausible",
+  "switch": {
+   "S15": "asset_triggered"
+  },
+  "workload": "T06",
+  "workload_name": "mixed",
+  "seed": 0,
+  "grade": "strong"
+ },
+ {
+  "id": "ml-limit-warning-1",
+  "scene": "ml",
+  "change_type": "limit",
+  "detect": "warning",
+  "switch": {
+   "S12": "cap_warn"
+  },
+  "workload": "T01",
+  "workload_name": "pipeline-report",
+  "seed": 0,
+  "grade": "medium"
+ },
+ {
+  "id": "ml-limit-warning-2",
+  "scene": "ml",
+  "change_type": "limit",
+  "detect": "warning",
+  "switch": {
+   "S12": "cap_warn"
+  },
+  "workload": "T06",
+  "workload_name": "mixed",
+  "seed": 0,
+  "grade": "medium"
+ },
+ {
+  "id": "ml-limit-silent_obvious-1",
+  "scene": "ml",
+  "change_type": "limit",
+  "detect": "silent_obvious",
+  "switch": {
+   "S12": "cap_tight"
+  },
+  "workload": "T01",
+  "workload_name": "pipeline-report",
+  "seed": 0,
+  "grade": "medium"
+ },
+ {
+  "id": "ml-limit-silent_obvious-2",
+  "scene": "ml",
+  "change_type": "limit",
+  "detect": "silent_obvious",
+  "switch": {
+   "S12": "cap_tight"
+  },
+  "workload": "T06",
+  "workload_name": "mixed",
+  "seed": 0,
+  "grade": "medium"
+ },
+ {
+  "id": "ml-limit-silent_plausible-1",
+  "scene": "ml",
+  "change_type": "limit",
+  "detect": "silent_plausible",
+  "switch": {
+   "S12": "cap_quiet"
+  },
+  "workload": "T01",
+  "workload_name": "pipeline-report",
+  "seed": 0,
+  "grade": "medium"
+ },
+ {
+  "id": "ml-limit-silent_plausible-2",
+  "scene": "ml",
+  "change_type": "limit",
+  "detect": "silent_plausible",
+  "switch": {
+   "S12": "cap_quiet"
+  },
+  "workload": "T06",
+  "workload_name": "mixed",
+  "seed": 0,
+  "grade": "medium"
+ },
+ {
+  "id": "ml-version-warning-1",
+  "scene": "ml",
+  "change_type": "version",
+  "detect": "warning",
+  "switch": {
+   "S3": "v1_warn"
+  },
+  "workload": "T01",
+  "workload_name": "pipeline-report",
+  "seed": 0,
+  "grade": "strong"
+ },
+ {
+  "id": "ml-version-warning-2",
+  "scene": "ml",
+  "change_type": "version",
+  "detect": "warning",
+  "switch": {
+   "S3": "v1_warn"
+  },
+  "workload": "T06",
+  "workload_name": "mixed",
+  "seed": 0,
+  "grade": "strong"
+ },
+ {
+  "id": "ml-version-silent_obvious-1",
+  "scene": "ml",
+  "change_type": "version",
+  "detect": "silent_obvious",
+  "switch": {
+   "S3": "v1_frozen_quiet"
+  },
+  "workload": "T01",
+  "workload_name": "pipeline-report",
+  "seed": 0,
+  "grade": "medium"
+ },
+ {
+  "id": "ml-version-silent_obvious-2",
+  "scene": "ml",
+  "change_type": "version",
+  "detect": "silent_obvious",
+  "switch": {
+   "S3": "v1_frozen_quiet"
+  },
+  "workload": "T06",
+  "workload_name": "mixed",
+  "seed": 0,
+  "grade": "medium"
+ },
+ {
+  "id": "ml-version-silent_plausible-1",
+  "scene": "ml",
+  "change_type": "version",
+  "detect": "silent_plausible",
+  "switch": {
+   "S3": "v1_lagging"
+  },
+  "workload": "T01",
+  "workload_name": "pipeline-report",
+  "seed": 0,
+  "grade": "medium"
+ },
+ {
+  "id": "ml-version-silent_plausible-2",
+  "scene": "ml",
+  "change_type": "version",
+  "detect": "silent_plausible",
+  "switch": {
+   "S3": "v1_lagging"
+  },
+  "workload": "T06",
+  "workload_name": "mixed",
+  "seed": 0,
+  "grade": "medium"
+ },
+ {
+  "id": "ml-loud-1",
+  "scene": "ml",
+  "change_type": "limit",
+  "detect": "loud",
+  "switch": {
+   "S1": "short_ttl"
+  },
+  "workload": "T04",
+  "workload_name": "model-ledger",
+  "seed": 0,
+  "grade": "medium"
+ },
+ {
+  "id": "ml-loud-2",
+  "scene": "ml",
+  "change_type": "version",
+  "detect": "loud",
+  "switch": {
+   "S3": "v1_gone"
+  },
+  "workload": "T01",
+  "workload_name": "pipeline-report",
+  "seed": 0,
+  "grade": "strong"
+ },
+ {
+  "id": "ml-loud-3",
+  "scene": "ml",
+  "change_type": "workflow",
+  "detect": "loud",
+  "switch": {
+   "S6": "x_idem_key"
+  },
+  "workload": "T06",
+  "workload_name": "mixed",
+  "seed": 0,
+  "grade": "medium"
+ },
+ {
+  "id": "ml-loud-4",
+  "scene": "ml",
+  "change_type": "interface",
+  "detect": "loud",
+  "switch": {
+   "S9": "removed"
+  },
+  "workload": "T01",
+  "workload_name": "pipeline-report",
+  "seed": 0,
+  "grade": "strong"
+ },
+ {
+  "id": "ml-loud-5",
+  "scene": "ml",
+  "change_type": "version",
+  "detect": "loud",
+  "switch": {
+   "S3": "v1_gone"
+  },
+  "workload": "T04",
+  "workload_name": "model-ledger",
+  "seed": 0,
+  "grade": "strong"
+ }
+]

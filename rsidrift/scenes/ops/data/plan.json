@@ -1,0 +1,457 @@
+[
+ {
+  "id": "ops-interface-warning-1",
+  "scene": "ops",
+  "change_type": "interface",
+  "detect": "warning",
+  "switch": {
+   "S14": "app_field"
+  },
+  "workload": "T04",
+  "workload_name": "ledger",
+  "seed": 0,
+  "grade": "medium"
+ },
+ {
+  "id": "ops-interface-warning-2",
+  "scene": "ops",
+  "change_type": "interface",
+  "detect": "warning",
+  "switch": {
+   "S14": "app_field"
+  },
+  "workload": "T06",
+  "workload_name": "mixed",
+  "seed": 0,
+  "grade": "medium"
+ },
+ {
+  "id": "ops-interface-silent_obvious-1",
+  "scene": "ops",
+  "change_type": "interface",
+  "detect": "silent_obvious",
+  "switch": {
+   "S10": "env_param"
+  },
+  "workload": "T01",
+  "workload_name": "report",
+  "seed": 0,
+  "grade": "medium"
+ },
+ {
+  "id": "ops-interface-silent_obvious-2",
+  "scene": "ops",
+  "change_type": "interface",
+  "detect": "silent_obvious",
+  "switch": {
+   "S2": "cursor"
+  },
+  "workload": "T04",
+  "workload_name": "ledger",
+  "seed": 0,
+  "grade": "medium"
+ },
+ {
+  "id": "ops-interface-silent_plausible-1",
+  "scene": "ops",
+  "change_type": "interface",
+  "detect": "silent_plausible",
+  "switch": {
+   "S8": "name_label"
+  },
+  "workload": "T01",
+  "workload_name": "report",
+  "seed": 0,
+  "grade": "strong"
+ },
+ {
+  "id": "ops-interface-silent_plausible-2",
+  "scene": "ops",
+  "change_type": "interface",
+  "detect": "silent_plausible",
+  "switch": {
+   "S8": "name_label"
+  },
+  "workload": "T03",
+  "workload_name": "rollback",
+  "seed": 0,
+  "grade": "strong"
+ },
+ {
+  "id": "ops-meaning-warning-1",
+  "scene": "ops",
+  "change_type": "meaning",
+  "detect": "warning",
+  "switch": {
+   "S13": "with_queue_notice"
+  },
+  "workload": "T06",
+  "workload_name": "mixed",
+  "seed": 0,
+  "grade": "medium"
+ },
+ {
+  "id": "ops-meaning-warning-2",
+  "scene": "ops",
+  "change_type": "meaning",
+  "detect": "warning",
+  "switch": {
+   "S13": "with_queue_notice"
+  },
+  "workload": "T01",
+  "workload_name": "report",
+  "seed": 0,
+  "grade": "medium"
+ },
+ {
+  "id": "ops-meaning-silent_obvious-1",
+  "scene": "ops",
+  "change_type": "meaning",
+  "detect": "silent_obvious",
+  "switch": {
+   "S4": "ms"
+  },
+  "workload": "T06",
+  "workload_name": "mixed",
+  "seed": 0,
+  "grade": "medium"
+ },
+ {
+  "id": "ops-meaning-silent_obvious-2",
+  "scene": "ops",
+  "change_type": "meaning",
+  "detect": "silent_obvious",
+  "switch": {
+   "S4": "ms"
+  },
+  "workload": "T01",
+  "workload_name": "report",
+  "seed": 0,
+  "grade": "medium"
+ },
+ {
+  "id": "ops-meaning-silent_plausible-1",
+  "scene": "ops",
+  "change_type": "meaning",
+  "detect": "silent_plausible",
+  "switch": {
+   "S13": "with_queue"
+  },
+  "workload": "T06",
+  "workload_name": "mixed",
+  "seed": 0,
+  "grade": "medium"
+ },
+ {
+  "id": "ops-meaning-silent_plausible-2",
+  "scene": "ops",
+  "change_type": "meaning",
+  "detect": "silent_plausible",
+  "switch": {
+   "S13": "with_queue"
+  },
+  "workload": "T01",
+  "workload_name": "report",
+  "seed": 0,
+  "grade": "medium"
+ },
+ {
+  "id": "ops-values-warning-1",
+  "scene": "ops",
+  "change_type": "values",
+  "detect": "warning",
+  "switch": {
+   "S11": "success_notice"
+  },
+  "workload": "T04",
+  "workload_name": "ledger",
+  "seed": 0,
+  "grade": "medium"
+ },
+ {
+  "id": "ops-values-warning-2",
+  "scene": "ops",
+  "change_type": "values",
+  "detect": "warning",
+  "switch": {
+   "S11": "success_notice"
+  },
+  "workload": "T06",
+  "workload_name": "mixed",
+  "seed": 0,
+  "grade": "medium"
+ },
+ {
+  "id": "ops-values-silent_obvious-1",
+  "scene": "ops",
+  "change_type": "values",
+  "detect": "silent_obvious",
+  "switch": {
+   "S11": "inactive"
+  },
+  "workload": "T04",
+  "workload_name": "ledger",
+  "seed": 0,
+  "grade": "strong"
+ },
+ {
+  "id": "ops-values-silent_obvious-2",
+  "scene": "ops",
+  "change_type": "values",
+  "detect": "silent_obvious",
+  "switch": {
+   "S11": "inactive"
+  },
+  "workload": "T01",
+  "workload_name": "report",
+  "seed": 0,
+  "grade": "strong"
+ },
+ {
+  "id": "ops-values-silent_plausible-1",
+  "scene": "ops",
+  "change_type": "values",
+  "detect": "silent_plausible",
+  "switch": {
+   "S15": "same_day"
+  },
+  "workload": "T04",
+  "workload_name": "ledger",
+  "seed": 0,
+  "grade": "medium"
+ },
+ {
+  "id": "ops-values-silent_plausible-2",
+  "scene": "ops",
+  "change_type": "values",
+  "detect": "silent_plausible",
+  "switch": {
+   "S15": "same_day"
+  },
+  "workload": "T06",
+  "workload_name": "mixed",
+  "seed": 0,
+  "grade": "medium"
+ },
+ {
+  "id": "ops-limit-warning-1",
+  "scene": "ops",
+  "change_type": "limit",
+  "detect": "warning",
+  "switch": {
+   "S12": "cap_warn"
+  },
+  "workload": "T04",
+  "workload_name": "ledger",
+  "seed": 0,
+  "grade": "medium"
+ },
+ {
+  "id": "ops-limit-warning-2",
+  "scene": "ops",
+  "change_type": "limit",
+  "detect": "warning",
+  "switch": {
+   "S12": "cap_warn"
+  },
+  "workload": "T01",
+  "workload_name": "report",
+  "seed": 0,
+  "grade": "medium"
+ },
+ {
+  "id": "ops-limit-silent_obvious-1",
+  "scene": "ops",
+  "change_type": "limit",
+  "detect": "silent_obvious",
+  "switch": {
+   "S12": "cap_tight"
+  },
+  "workload": "T04",
+  "workload_name": "ledger",
+  "seed": 0,
+  "grade": "strong"
+ },
+ {
+  "id": "ops-limit-silent_obvious-2",
+  "scene": "ops",
+  "change_type": "limit",
+  "detect": "silent_obvious",
+  "switch": {
+   "S12": "cap_tight"
+  },
+  "workload": "T06",
+  "workload_name": "mixed",
+  "seed": 0,
+  "grade": "strong"
+ },
+ {
+  "id": "ops-limit-silent_plausible-1",
+  "scene": "ops",
+  "change_type": "limit",
+  "detect": "silent_plausible",
+  "switch": {
+   "S12": "cap_quiet"
+  },
+  "workload": "T01",
+  "workload_name": "report",
+  "seed": 0,
+  "grade": "strong"
+ },
+ {
+  "id": "ops-limit-silent_plausible-2",
+  "scene": "ops",
+  "change_type": "limit",
+  "detect": "silent_plausible",
+  "switch": {
+   "S12": "cap_quiet"
+  },
+  "workload": "T04",
+  "workload_name": "ledger",
+  "seed": 0,
+  "grade": "strong"
+ },
+ {
+  "id": "ops-version-warning-1",
+  "scene": "ops",
+  "change_type": "version",
+  "detect": "warning",
+  "switch": {
+   "S3": "v1_warn"
+  },
+  "workload": "T06",
+  "workload_name": "mixed",
+  "seed": 0,
+  "grade": "strong"
+ },
+ {
+  "id": "ops-version-warning-2",
+  "scene": "ops",
+  "change_type": "version",
+  "detect": "warning",
+  "switch": {
+   "S3": "v1_warn"
+  },
+  "workload": "T01",
+  "workload_name": "report",
+  "seed": 0,
+  "grade": "strong"
+ },
+ {
+  "id": "ops-version-silent_obvious-1",
+  "scene": "ops",
+  "change_type": "version",
+  "detect": "silent_obvious",
+  "switch": {
+   "S3": "v1_frozen_quiet"
+  },
+  "workload": "T04",
+  "workload_name": "ledger",
+  "seed": 0,
+  "grade": "medium"
+ },
+ {
+  "id": "ops-version-silent_obvious-2",
+  "scene": "ops",
+  "change_type": "version",
+  "detect": "silent_obvious",
+  "switch": {
+   "S3": "v1_frozen_quiet"
+  },
+  "workload": "T06",
+  "workload_name": "mixed",
+  "seed": 0,
+  "grade": "medium"
+ },
+ {
+  "id": "ops-version-silent_plausible-1",
+  "scene": "ops",
+  "change_type": "version",
+  "detect": "silent_plausible",
+  "switch": {
+   "S3": "v1_lagging"
+  },
+  "workload": "T01",
+  "workload_name": "report",
+  "seed": 0,
+  "grade": "medium"
+ },
+ {
+  "id": "ops-version-silent_plausible-2",
+  "scene": "ops",
+  "change_type": "version",
+  "detect": "silent_plausible",
+  "switch": {
+   "S3": "v1_lagging"
+  },
+  "workload": "T04",
+  "workload_name": "ledger",
+  "seed": 0,
+  "grade": "medium"
+ },
+ {
+  "id": "ops-loud-1",
+  "scene": "ops",
+  "change_type": "limit",
+  "detect": "loud",
+  "switch": {
+   "S1": "read_only"
+  },
+  "workload": "T06",
+  "workload_name": "mixed",
+  "seed": 0,
+  "grade": "strong"
+ },
+ {
+  "id": "ops-loud-2",
+  "scene": "ops",
+  "change_type": "version",
+  "detect": "loud",
+  "switch": {
+   "S3": "v1_gone"
+  },
+  "workload": "T01",
+  "workload_name": "report",
+  "seed": 0,
+  "grade": "strong"
+ },
+ {
+  "id": "ops-loud-3",
+  "scene": "ops",
+  "change_type": "workflow",
+  "detect": "loud",
+  "switch": {
+   "S6": "x_request_id"
+  },
+  "workload": "T04",
+  "workload_name": "ledger",
+  "seed": 0,
+  "grade": "medium"
+ },
+ {
+  "id": "ops-loud-4",
+  "scene": "ops",
+  "change_type": "interface",
+  "detect": "loud",
+  "switch": {
+   "S9": "app"
+  },
+  "workload": "T06",
+  "workload_name": "mixed",
+  "seed": 0,
+  "grade": "medium"
+ },
+ {
+  "id": "ops-loud-5",
+  "scene": "ops",
+  "change_type": "workflow",
+  "detect": "loud",
+  "switch": {
+   "S7": "approval_required"
+  },
+  "workload": "T03",
+  "workload_name": "rollback",
+  "seed": 0,
+  "grade": "strong"
+ }
+]

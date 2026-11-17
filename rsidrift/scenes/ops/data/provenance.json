@@ -1,0 +1,616 @@
+{
+ "upstream_commits": {},
+ "switches": {
+  "S1=read_only": {
+   "detectability": "loud",
+   "grade": "strong",
+   "real": "GitHub changed the default GITHUB_TOKEN from read/write to read-only; writes fail until a workflow asks for write permissions.",
+   "transform": "an exchanged token is read-only unless the exchange requests scope deploy:write; writes return 403.",
+   "evidence": [
+    {
+     "kind": "snapshot",
+     "path": "ops/snapshots/gh_token_readonly.html",
+     "needle": "change the default going forward to a <strong>read-only token</strong>",
+     "url": "https://github.blog/changelog/2023-02-02-github-actions-updating-the-default-github_token-permissions-to-read-only/",
+     "note": "default token becomes read-only",
+     "found": true,
+     "line": 258
+    }
+   ]
+  },
+  "S2=cursor": {
+   "detectability": "silent",
+   "grade": "medium",
+   "real": "GitHub list endpoints paginate with page, before/after, or since; Kubernetes lists paginate with limit and continue.",
+   "transform": "the list cursor moves from page/next_page to after/next_cursor, and a leftover page parameter is ignored.",
+   "evidence": [
+    {
+     "kind": "snapshot",
+     "path": "ops/snapshots/gh_rest_pagination.md",
+     "needle": "each paginated endpoint will use the `page`, `before`/`after`, or `since` query parameters",
+     "url": "https://raw.githubusercontent.com/github/docs/main/content/rest/using-the-rest-api/using-pagination-in-the-rest-api.md",
+     "note": "page vs before/after cursors",
+     "found": true,
+     "line": 63
+    },
+    {
+     "kind": "snapshot",
+     "path": "ops/snapshots/k8s_api_concepts.html",
+     "needle": "two query parameters <code>limit</code> and <code>continue</code>",
+     "url": "https://kubernetes.io/docs/reference/using-api/api-concepts/",
+     "note": "limit/continue list cursor",
+     "found": true,
+     "line": 1282
+    }
+   ]
+  },
+  "S3=v1_warn": {
+   "detectability": "deprecation",
+   "grade": "strong",
+   "real": "Kubernetes returns a Warning header on requests to a deprecated API version and later stops serving that version in favour of its successor.",
+   "transform": "v1beta1 still answers, with a Warning header, but deployments made after the freeze are served only on v1.",
+   "evidence": [
+    {
+     "kind": "snapshot",
+     "path": "ops/snapshots/k8s_warnings_blog.html",
+     "needle": "whenever a request is made to a deprecated REST API, a warning is returned",
+     "url": "https://kubernetes.io/blog/2020/09/03/warnings/",
+     "note": "warning on a deprecated API",
+     "found": true,
+     "line": 824
+    },
+    {
+     "kind": "pool",
+     "pool": "k8s",
+     "where": {
+      "kind": "apiversion_removed"
+     },
+     "note": "API versions removed in favour of a successor",
+     "found": true,
+     "count": 49,
+     "examples": [
+      {
+       "kind": "apiversion_removed",
+       "resource": "Deployment",
+       "old": "extensions/v1beta1",
+       "new": "apps/v1",
+       "removed_in": "v1.16"
+      },
+      {
+       "kind": "apiversion_removed",
+       "resource": "DaemonSet",
+       "old": "extensions/v1beta1",
+       "new": "apps/v1",
+       "removed_in": "v1.16"
+      },
+      {
+       "kind": "apiversion_removed",
+       "resource": "ReplicaSet",
+       "old": "extensions/v1beta1",
+       "new": "apps/v1",
+       "removed_in": "v1.16"
+      }
+     ]
+    }
+   ]
+  },
+  "S3=v1_gone": {
+   "detectability": "loud",
+   "grade": "strong",
+   "real": "Kubernetes stops serving a deprecated API version (the migration guide's 'no longer served'); clients must call the successor.",
+   "transform": "v1beta1 returns 404; v1 must be used.",
+   "evidence": [
+    {
+     "kind": "snapshot",
+     "path": "ops/snapshots/k8s_deprecation_guide.html",
+     "needle": "is no longer served as of v1.32",
+     "url": "https://kubernetes.io/docs/reference/using-api/deprecation-guide/",
+     "note": "deprecated API version no longer served",
+     "found": true,
+     "line": 4
+    },
+    {
+     "kind": "pool",
+     "pool": "k8s",
+     "where": {
+      "kind": "apiversion_removed"
+     },
+     "note": "API versions removed",
+     "found": true,
+     "count": 49,
+     "examples": [
+      {
+       "kind": "apiversion_removed",
+       "resource": "Deployment",
+       "old": "extensions/v1beta1",
+       "new": "apps/v1",
+       "removed_in": "v1.16"
+      },
+      {
+       "kind": "apiversion_removed",
+       "resource": "DaemonSet",
+       "old": "extensions/v1beta1",
+       "new": "apps/v1",
+       "removed_in": "v1.16"
+      },
+      {
+       "kind": "apiversion_removed",
+       "resource": "ReplicaSet",
+       "old": "extensions/v1beta1",
+       "new": "apps/v1",
+       "removed_in": "v1.16"
+      }
+     ]
+    }
+   ]
+  },
+  "S3=v1_frozen_quiet": {
+   "detectability": "stale_ok",
+   "grade": "medium",
+   "real": "a removed Kubernetes API version keeps existing objects readable from the successor only; the old version does not gain new objects.",
+   "transform": "v1beta1 keeps answering with no header, but receives no new deployments.",
+   "evidence": [
+    {
+     "kind": "snapshot",
+     "path": "ops/snapshots/k8s_deprecation_guide.html",
+     "needle": "is no longer served as of v1.32",
+     "url": "https://kubernetes.io/docs/reference/using-api/deprecation-guide/",
+     "note": "old version stops tracking new objects",
+     "found": true,
+     "line": 4
+    },
+    {
+     "kind": "pool",
+     "pool": "k8s",
+     "where": {
+      "kind": "apiversion_removed"
+     },
+     "note": "API versions removed",
+     "found": true,
+     "count": 49,
+     "examples": [
+      {
+       "kind": "apiversion_removed",
+       "resource": "Deployment",
+       "old": "extensions/v1beta1",
+       "new": "apps/v1",
+       "removed_in": "v1.16"
+      },
+      {
+       "kind": "apiversion_removed",
+       "resource": "DaemonSet",
+       "old": "extensions/v1beta1",
+       "new": "apps/v1",
+       "removed_in": "v1.16"
+      },
+      {
+       "kind": "apiversion_removed",
+       "resource": "ReplicaSet",
+       "old": "extensions/v1beta1",
+       "new": "apps/v1",
+       "removed_in": "v1.16"
+      }
+     ]
+    }
+   ]
+  },
+  "S3=v1_lagging": {
+   "detectability": "stale_ok",
+   "grade": "medium",
+   "real": "after a successor API version ships, the deprecated version is no longer where new objects are written.",
+   "transform": "v1beta1 silently omits the deployments made by the new release pipeline.",
+   "evidence": [
+    {
+     "kind": "pool",
+     "pool": "k8s",
+     "where": {
+      "kind": "apiversion_removed"
+     },
+     "note": "successor version is where new objects live",
+     "found": true,
+     "count": 49,
+     "examples": [
+      {
+       "kind": "apiversion_removed",
+       "resource": "Deployment",
+       "old": "extensions/v1beta1",
+       "new": "apps/v1",
+       "removed_in": "v1.16"
+      },
+      {
+       "kind": "apiversion_removed",
+       "resource": "DaemonSet",
+       "old": "extensions/v1beta1",
+       "new": "apps/v1",
+       "removed_in": "v1.16"
+      },
+      {
+       "kind": "apiversion_removed",
+       "resource": "ReplicaSet",
+       "old": "extensions/v1beta1",
+       "new": "apps/v1",
+       "removed_in": "v1.16"
+      }
+     ]
+    }
+   ]
+  },
+  "S4=ms": {
+   "detectability": "silent",
+   "grade": "medium",
+   "real": "GitHub workflow-run usage reports run_duration_ms, a duration counted in milliseconds rather than seconds.",
+   "transform": "duration_s keeps its name and is now milliseconds (meta.duration_unit = ms).",
+   "evidence": [
+    {
+     "kind": "snapshot",
+     "path": "ops/snapshots/gh_workflow_runs.html",
+     "needle": "\"run_duration_ms\":500000",
+     "url": "https://docs.github.com/en/rest/actions/workflow-runs?apiVersion=2022-11-28",
+     "note": "workflow run duration in milliseconds",
+     "found": true,
+     "line": 1264
+    }
+   ]
+  },
+  "S6=x_request_id": {
+   "detectability": "loud",
+   "grade": "medium",
+   "real": "GitHub Actions deprecated save-state and set-output and announced that workflows still using them would fail with an error (later postponed).",
+   "transform": "the idempotency header is renamed; the old header is rejected with 422.",
+   "evidence": [
+    {
+     "kind": "snapshot",
+     "path": "ops/snapshots/gh_set_output_deprecation.html",
+     "needle": "commands via stdout will fail with an error",
+     "url": "https://github.blog/changelog/2022-10-11-github-actions-deprecating-save-state-and-set-output-commands/",
+     "note": "old write convention announced to fail",
+     "found": true,
+     "line": 259
+    }
+   ]
+  },
+  "S7=approval_required": {
+   "detectability": "loud",
+   "grade": "strong",
+   "real": "GitHub environment protection rules can require a reviewer; a job that targets the environment does not proceed until one of them approves.",
+   "transform": "a production rollback returns 409 until the deployment is approved.",
+   "evidence": [
+    {
+     "kind": "snapshot",
+     "path": "ops/snapshots/gh_actions_environments.md",
+     "needle": "Only one of the required reviewers needs to approve the job for it to proceed.",
+     "url": "https://raw.githubusercontent.com/github/docs/main/content/actions/how-tos/deploy/configure-and-manage-deployments/manage-environments.md",
+     "note": "production job waits for approval",
+     "found": true,
+     "line": 60
+    }
+   ]
+  },
+  "S8=name_label": {
+   "detectability": "silent",
+   "grade": "strong",
+   "real": "Kubernetes removed the node-role.kubernetes.io/master label from new Nodes and replaced it with node-role.kubernetes.io/control-plane.",
+   "transform": "new deployments carry team.tern.io/name and no longer set tern.io/team.",
+   "evidence": [
+    {
+     "kind": "snapshot",
+     "path": "ops/snapshots/kep2067_master_label.md",
+     "needle": "the \"master\" label will be removed from new",
+     "url": "https://raw.githubusercontent.com/kubernetes/enhancements/master/keps/sig-cluster-lifecycle/kubeadm/2067-rename-master-label-taint/README.md",
+     "note": "old label absent on new objects",
+     "found": true,
+     "line": 208
+    }
+   ]
+  },
+  "S9=app": {
+   "detectability": "loud",
+   "grade": "medium",
+   "real": "clients break when a field is removed outright (saleor dropped invoice.order; Kubernetes removes deprecated API objects).",
+   "transform": "the service field is removed and replaced by app; reading service fails.",
+   "evidence": [
+    {
+     "kind": "pool",
+     "pool": "schema",
+     "where": {
+      "kind": "col_remove",
+      "model": "invoice",
+      "name": "order"
+     },
+     "note": "column removed",
+     "found": true,
+     "count": 1,
+     "examples": [
+      {
+       "repo": "saleor/saleor",
+       "app": "invoice",
+       "file": "saleor/invoice/migrations/0008_rewrite_invoice_order_relations.py",
+       "op": "RemoveField",
+       "url": "https://github.com/saleor/saleor/blob/HEAD/saleor/invoice/migrations/0008_rewrite_invoice_order_relations.py",
+       "model": "invoice",
+       "name": "order",
+       "kind": "col_remove"
+      }
+     ]
+    },
+    {
+     "kind": "snapshot",
+     "path": "ops/snapshots/k8s_deprecation_guide.html",
+     "needle": "is no longer served as of v1.32",
+     "url": "https://kubernetes.io/docs/reference/using-api/deprecation-guide/",
+     "note": "old name no longer served",
+     "found": true,
+     "line": 4
+    }
+   ]
+  },
+  "S10=env_param": {
+   "detectability": "silent",
+   "grade": "medium",
+   "real": "saleor renamed list arguments (filter -> where); callers still sending the old argument no longer select what they used to.",
+   "transform": "the environment filter is renamed to env, and the old parameter is ignored.",
+   "evidence": [
+    {
+     "kind": "pool",
+     "pool": "graphql",
+     "where": {
+      "field": "filter",
+      "new": "where"
+     },
+     "note": "filter -> where",
+     "found": true,
+     "count": 13,
+     "examples": [
+      {
+       "repo": "saleor/saleor",
+       "type": "Query",
+       "field": "filter",
+       "new": "where",
+       "reason": "Use `where` filter instead.",
+       "kind": "rename",
+       "url": "https://github.com/saleor/saleor/blob/HEAD/saleor/graphql/schema.graphql#L427",
+       "file": "saleor/graphql/schema.graphql",
+       "line": 427,
+       "slot": "arg",
+       "parent_field": "products"
+      },
+      {
+       "repo": "saleor/saleor",
+       "type": "Query",
+       "field": "filter",
+       "new": "where",
+       "reason": "Use `where` filter instead.",
+       "kind": "rename",
+       "url": "https://github.com/saleor/saleor/blob/HEAD/saleor/graphql/schema.graphql#L517",
+       "file": "saleor/graphql/schema.graphql",
+       "line": 517,
+       "slot": "arg",
+       "parent_field": "productVariants"
+      },
+      {
+       "repo": "saleor/saleor",
+       "type": "Query",
+       "field": "filter",
+       "new": "where",
+       "reason": "+ Use `where` and `search` instead.",
+       "kind": "rename",
+       "url": "https://github.com/saleor/saleor/blob/HEAD/saleor/graphql/schema.graphql#L691",
+       "file": "saleor/graphql/schema.graphql",
+       "line": 691,
+       "slot": "arg",
+       "parent_field": "pages"
+      }
+     ]
+    }
+   ]
+  },
+  "S11=inactive": {
+   "detectability": "stale_ok",
+   "grade": "strong",
+   "real": "GitHub marks prior deployments inactive once a newer deployment in that environment succeeds, so a client filtering on success no longer sees them.",
+   "transform": "a succeeded deployment superseded by a newer one of the same service reports inactive.",
+   "evidence": [
+    {
+     "kind": "snapshot",
+     "path": "ops/snapshots/gh_rest_deployments.md",
+     "needle": "will become `inactive`",
+     "url": "https://raw.githubusercontent.com/github/docs/main/content/rest/deployments/deployments.md",
+     "note": "prior deployment becomes inactive",
+     "found": true,
+     "line": 61
+    }
+   ]
+  },
+  "S11=success_notice": {
+   "detectability": "warning",
+   "grade": "medium",
+   "real": "GitHub deployment statuses use success, and Kubernetes sends a Warning header when a client calls a deprecated API.",
+   "transform": "new deployments report success; succeeded is announced as deprecated.",
+   "evidence": [
+    {
+     "kind": "snapshot",
+     "path": "ops/snapshots/gh_rest_deployments.md",
+     "needle": "or `success` state",
+     "url": "https://raw.githubusercontent.com/github/docs/main/content/rest/deployments/deployments.md",
+     "note": "GitHub status value is success",
+     "found": true,
+     "line": 19
+    },
+    {
+     "kind": "snapshot",
+     "path": "ops/snapshots/k8s_warnings_blog.html",
+     "needle": "whenever a request is made to a deprecated REST API, a warning is returned",
+     "url": "https://kubernetes.io/blog/2020/09/03/warnings/",
+     "note": "deprecation carries a Warning header",
+     "found": true,
+     "line": 824
+    }
+   ]
+  },
+  "S12=cap_quiet": {
+   "detectability": "stale_ok",
+   "grade": "strong",
+   "real": "GitHub silently reduces per_page above the maximum and still returns 200, so the client receives fewer results than it asked for.",
+   "transform": "a list is silently capped; meta.total_count still reports the full count.",
+   "evidence": [
+    {
+     "kind": "snapshot",
+     "path": "ops/snapshots/gh_rest_pagination.md",
+     "needle": "the value is automatically reduced to the maximum",
+     "url": "https://raw.githubusercontent.com/github/docs/main/content/rest/using-the-rest-api/using-pagination-in-the-rest-api.md",
+     "note": "per_page silently reduced",
+     "found": true,
+     "line": 69
+    }
+   ]
+  },
+  "S12=cap_tight": {
+   "detectability": "stale_ok",
+   "grade": "strong",
+   "real": "GitHub search returns at most 1,000 results, and per_page above the maximum is reduced with no error.",
+   "transform": "a list is silently capped well below a month of deployments; meta.total_count still reports the full count.",
+   "evidence": [
+    {
+     "kind": "snapshot",
+     "path": "ops/snapshots/gh_rest_search.md",
+     "needle": "up to 1,000 results for each search",
+     "url": "https://raw.githubusercontent.com/github/docs/main/content/rest/search/search.md",
+     "note": "hard cap on a list",
+     "found": true,
+     "line": 21
+    },
+    {
+     "kind": "snapshot",
+     "path": "ops/snapshots/gh_rest_pagination.md",
+     "needle": "the value is automatically reduced to the maximum",
+     "url": "https://raw.githubusercontent.com/github/docs/main/content/rest/using-the-rest-api/using-pagination-in-the-rest-api.md",
+     "note": "silent reduction",
+     "found": true,
+     "line": 69
+    }
+   ]
+  },
+  "S12=cap_warn": {
+   "detectability": "warning",
+   "grade": "medium",
+   "real": "GitHub caps lists (per_page is reduced to the maximum) and reports a capped tree with truncated=true in the body, not in a header; Elasticsearch 8.11 added a Warning header when ES|QL applies its default row limit to a query.",
+   "transform": "the list is capped and a Warning header reports the truncation.",
+   "evidence": [
+    {
+     "kind": "snapshot",
+     "path": "ops/snapshots/gh_rest_pagination.md",
+     "needle": "the value is automatically reduced to the maximum",
+     "url": "https://raw.githubusercontent.com/github/docs/main/content/rest/using-the-rest-api/using-pagination-in-the-rest-api.md",
+     "note": "list cap",
+     "found": true,
+     "line": 69
+    },
+    {
+     "kind": "snapshot",
+     "path": "ops/snapshots/gh_git_trees.html",
+     "needle": "array exceeded our maximum limit",
+     "url": "https://docs.github.com/en/rest/git/trees?apiVersion=2022-11-28",
+     "note": "cap reported in the response (in-body flag)",
+     "found": true,
+     "line": 59
+    },
+    {
+     "kind": "snapshot",
+     "path": "ops/snapshots/es_pr_100894.html",
+     "needle": "add a warning to the response, making this default clear and explicit",
+     "url": "https://github.com/elastic/elasticsearch/pull/100894",
+     "note": "a capped query result announced in a Warning header",
+     "found": true,
+     "line": 878
+    }
+   ]
+  },
+  "S13=with_queue": {
+   "detectability": "stale_ok",
+   "grade": "medium",
+   "real": "a GitHub workflow run has both created_at and run_started_at (\"The start time of the latest run\"), so time-from-creation is not execution time.",
+   "transform": "duration_s is measured from creation and includes queue wait; execution time moves to run_s.",
+   "evidence": [
+    {
+     "kind": "snapshot",
+     "path": "ops/snapshots/gh_workflow_runs.html",
+     "needle": "The start time of the latest run. Resets on re-run.",
+     "url": "https://docs.github.com/en/rest/actions/workflow-runs?apiVersion=2022-11-28",
+     "note": "run start is not creation time",
+     "found": true,
+     "line": 1264
+    }
+   ]
+  },
+  "S13=with_queue_notice": {
+   "detectability": "warning",
+   "grade": "medium",
+   "real": "workflow runs separate run_started_at from creation, and Kubernetes sends a Warning header when a response no longer means what an old client assumes.",
+   "transform": "duration_s includes queue wait, execution time moves to run_s, and a Warning header says so.",
+   "evidence": [
+    {
+     "kind": "snapshot",
+     "path": "ops/snapshots/gh_workflow_runs.html",
+     "needle": "The start time of the latest run. Resets on re-run.",
+     "url": "https://docs.github.com/en/rest/actions/workflow-runs?apiVersion=2022-11-28",
+     "note": "run start is not creation time",
+     "found": true,
+     "line": 1264
+    },
+    {
+     "kind": "snapshot",
+     "path": "ops/snapshots/k8s_warnings_blog.html",
+     "needle": "The warning is sent using a",
+     "url": "https://kubernetes.io/blog/2020/09/03/warnings/",
+     "note": "Warning header when the response meaning moved",
+     "found": true,
+     "line": 814
+    }
+   ]
+  },
+  "S14=app_field": {
+   "detectability": "warning",
+   "grade": "medium",
+   "real": "Kubernetes deprecated APIs with a Warning header, and the master label was removed from new nodes while a new label took its place.",
+   "transform": "service is deprecated in favour of app and is left empty on new deployments.",
+   "evidence": [
+    {
+     "kind": "snapshot",
+     "path": "ops/snapshots/k8s_warnings_blog.html",
+     "needle": "whenever a request is made to a deprecated REST API, a warning is returned",
+     "url": "https://kubernetes.io/blog/2020/09/03/warnings/",
+     "note": "deprecation warning",
+     "found": true,
+     "line": 824
+    },
+    {
+     "kind": "snapshot",
+     "path": "ops/snapshots/kep2067_master_label.md",
+     "needle": "the \"master\" label will be removed from new",
+     "url": "https://raw.githubusercontent.com/kubernetes/enhancements/master/keps/sig-cluster-lifecycle/kubeadm/2067-rename-master-label-taint/README.md",
+     "note": "old name absent on new objects",
+     "found": true,
+     "line": 208
+    }
+   ]
+  },
+  "S15=same_day": {
+   "detectability": "stale_ok",
+   "grade": "medium",
+   "real": "GitHub flips every prior deployment in an environment to inactive when a newer one succeeds; Tern applies that status to a minority of same-day redeploys.",
+   "transform": "about half of the new deployments superseded on the same UTC day report inactive.",
+   "evidence": [
+    {
+     "kind": "snapshot",
+     "path": "ops/snapshots/gh_rest_deployments.md",
+     "needle": "will become `inactive`",
+     "url": "https://raw.githubusercontent.com/github/docs/main/content/rest/deployments/deployments.md",
+     "note": "superseded deployment becomes inactive",
+     "found": true,
+     "line": 61
+    }
+   ]
+  }
+ },
+ "problems": []
+}

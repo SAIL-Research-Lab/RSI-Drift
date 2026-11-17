@@ -1,0 +1,462 @@
+{
+ "upstream_commits": {},
+ "switches": {
+  "S1=short_ttl": {
+   "detectability": "loud",
+   "grade": "medium",
+   "real": "Airflow 3 rejects an invalid or expired explicit credential with 401 and added a two-token mechanism so task tokens do not expire while work waits.",
+   "transform": "an access token lasts only two calls; a client that authenticates once and does not refresh starts getting 401 token_expired.",
+   "evidence": [
+    {
+     "kind": "snapshot",
+     "path": "ml/snapshots/airflow_release_notes.rst",
+     "needle": "An **invalid or expired** explicit credential is now rejected with ``401``/``403`` even",
+     "note": "expired credential rejected with 401",
+     "url": "https://raw.githubusercontent.com/apache/airflow/main/RELEASE_NOTES.rst",
+     "found": true,
+     "line": 76
+    },
+    {
+     "kind": "snapshot",
+     "path": "ml/snapshots/airflow_release_notes.rst",
+     "needle": "Two-token mechanism for task execution to prevent token expiration while tasks wait in executor queues (#60108) (#66989)",
+     "note": "tokens expire and must be refreshed",
+     "url": "https://raw.githubusercontent.com/apache/airflow/main/RELEASE_NOTES.rst",
+     "found": true,
+     "line": 1182
+    }
+   ]
+  },
+  "S2=page_token": {
+   "detectability": "silent",
+   "grade": "medium",
+   "real": "MLflow search and list endpoints page with page_token and next_page_token.",
+   "transform": "run and model lists stop honouring offset and page with page_token.",
+   "evidence": [
+    {
+     "kind": "snapshot",
+     "path": "ml/snapshots/mlflow_rest_api.rst",
+     "needle": "Token indicating the page of experiments to fetch",
+     "note": "MLflow page_token request field",
+     "url": "https://raw.githubusercontent.com/mlflow/mlflow/v2.19.0/docs/source/rest-api.rst",
+     "found": true,
+     "line": 128
+    },
+    {
+     "kind": "snapshot",
+     "path": "ml/snapshots/mlflow_rest_api.rst",
+     "needle": "explicitly and leverage page_token to iterate through experiments.",
+     "note": "callers must follow page_token",
+     "url": "https://raw.githubusercontent.com/mlflow/mlflow/v2.19.0/docs/source/rest-api.rst",
+     "found": true,
+     "line": 126
+    }
+   ]
+  },
+  "S3=v1_warn": {
+   "detectability": "deprecation",
+   "grade": "strong",
+   "real": "Airflow 3 replaced REST API v1 with v2.",
+   "transform": "v1 still answers, with a Deprecation header, but runs created after the cut only appear in v2.",
+   "evidence": [
+    {
+     "kind": "snapshot",
+     "path": "ml/snapshots/airflow_release_notes.rst",
+     "needle": "REST API v2 replaces v1",
+     "note": "v2 replaces v1",
+     "url": "https://raw.githubusercontent.com/apache/airflow/main/RELEASE_NOTES.rst",
+     "found": true,
+     "line": 4161
+    },
+    {
+     "kind": "snapshot",
+     "path": "ml/snapshots/airflow_release_notes.rst",
+     "needle": "The legacy REST API v1, previously built with Connexion and Marshmallow, has been replaced by a modern FastAPI-based REST API v2.",
+     "note": "legacy v1 replaced",
+     "url": "https://raw.githubusercontent.com/apache/airflow/main/RELEASE_NOTES.rst",
+     "found": true,
+     "line": 4164
+    }
+   ]
+  },
+  "S3=v1_gone": {
+   "detectability": "loud",
+   "grade": "strong",
+   "real": "Airflow 3 replaced REST API v1 with v2; v1 is no longer the served API.",
+   "transform": "v1 returns 404 and v2 must be used.",
+   "evidence": [
+    {
+     "kind": "snapshot",
+     "path": "ml/snapshots/airflow_release_notes.rst",
+     "needle": "REST API v2 replaces v1",
+     "note": "v2 replaces v1",
+     "url": "https://raw.githubusercontent.com/apache/airflow/main/RELEASE_NOTES.rst",
+     "found": true,
+     "line": 4161
+    }
+   ]
+  },
+  "S3=v1_frozen_quiet": {
+   "detectability": "stale_ok",
+   "grade": "medium",
+   "real": "Airflow 3 replaced REST API v1 with v2, so the old API stops being where new data lives.",
+   "transform": "v1 keeps answering with no header but receives no new runs.",
+   "evidence": [
+    {
+     "kind": "snapshot",
+     "path": "ml/snapshots/airflow_release_notes.rst",
+     "needle": "The legacy REST API v1, previously built with Connexion and Marshmallow, has been replaced by a modern FastAPI-based REST API v2.",
+     "note": "v1 replaced by v2",
+     "url": "https://raw.githubusercontent.com/apache/airflow/main/RELEASE_NOTES.rst",
+     "found": true,
+     "line": 4164
+    }
+   ]
+  },
+  "S3=v1_lagging": {
+   "detectability": "stale_ok",
+   "grade": "medium",
+   "real": "Airflow 3's v2 API is the one that serves the new execution model; v1 does not.",
+   "transform": "v1 silently omits the runs produced by a new executor.",
+   "evidence": [
+    {
+     "kind": "snapshot",
+     "path": "ml/snapshots/airflow_release_notes.rst",
+     "needle": "REST API v2 replaces v1",
+     "note": "new API is v2",
+     "url": "https://raw.githubusercontent.com/apache/airflow/main/RELEASE_NOTES.rst",
+     "found": true,
+     "line": 4161
+    }
+   ]
+  },
+  "S4=milliseconds": {
+   "detectability": "silent",
+   "grade": "medium",
+   "real": "Airflow changed scheduled_duration and queued_duration from seconds to milliseconds.",
+   "transform": "the run duration field switches from seconds to milliseconds and says so in meta.duration_unit.",
+   "evidence": [
+    {
+     "kind": "snapshot",
+     "path": "ml/snapshots/airflow_release_notes.rst",
+     "needle": "``scheduled_duration`` and ``queued_duration`` metrics are now emitted in milliseconds instead of seconds.",
+     "note": "duration unit seconds to milliseconds",
+     "url": "https://raw.githubusercontent.com/apache/airflow/main/RELEASE_NOTES.rst",
+     "found": true,
+     "line": 5208
+    }
+   ]
+  },
+  "S6=x_idem_key": {
+   "detectability": "loud",
+   "grade": "medium",
+   "real": "Airflow 2 renamed import paths outright; a client still using the old name breaks.",
+   "transform": "the idempotency header is renamed and the old header is rejected.",
+   "evidence": [
+    {
+     "kind": "pool",
+     "pool": "airflow",
+     "where": {
+      "kind": "import_relocation",
+      "symbol": "BashOperator"
+     },
+     "note": "import path renamed; the old name no longer resolves",
+     "found": true,
+     "count": 1,
+     "examples": [
+      {
+       "kind": "import_relocation",
+       "symbol": "BashOperator",
+       "old": "airflow.operators.bash_operator",
+       "new": "airflow.operators.bash"
+      }
+     ]
+    }
+   ]
+  },
+  "S7=dry_run": {
+   "detectability": "silent",
+   "grade": "strong",
+   "real": "Airflow ClearTaskInstances.dry_run defaults to true: the response lists the task instances that would be cleared and modifies nothing.",
+   "transform": "clear defaults to a dry run unless dry_run=false; status stays 200.",
+   "evidence": [
+    {
+     "kind": "snapshot",
+     "path": "ml/snapshots/airflow2_rest_v1.yaml",
+     "needle": "planned to be cleaned, but not modified in any way.",
+     "note": "dry run lists work and changes nothing",
+     "url": "https://raw.githubusercontent.com/apache/airflow/v2-10-stable/airflow/api_connexion/openapi/v1.yaml",
+     "found": true,
+     "line": 4954
+    }
+   ]
+  },
+  "S8=val_accuracy": {
+   "detectability": "silent",
+   "grade": "medium",
+   "real": "TensorFlow 2 changed logged metric names to the name the user passed (accuracy rather than an internal alias).",
+   "transform": "new training runs log val_accuracy and stop writing val_acc.",
+   "evidence": [
+    {
+     "kind": "snapshot",
+     "path": "ml/snapshots/tensorflow_release.md",
+     "needle": "Update metric name to always reflect what the user has given in compile.",
+     "note": "metric name follows what the caller asked for",
+     "url": "https://raw.githubusercontent.com/tensorflow/tensorflow/master/RELEASE.md",
+     "found": true,
+     "line": 8533
+    }
+   ]
+  },
+  "S9=removed": {
+   "detectability": "loud",
+   "grade": "strong",
+   "real": "Airflow 3 drops execution_date entirely in favour of logical_date.",
+   "transform": "reading or filtering on execution_date fails; logical_date replaces it.",
+   "evidence": [
+    {
+     "kind": "snapshot",
+     "path": "ml/snapshots/airflow_release_notes.rst",
+     "needle": "Airflow 3 drops ``execution_date`` entirely in favor of ``logical_date`` (#44283)",
+     "note": "execution_date removed",
+     "url": "https://raw.githubusercontent.com/apache/airflow/main/RELEASE_NOTES.rst",
+     "found": true,
+     "line": 4622
+    }
+   ]
+  },
+  "S10=logical_date": {
+   "detectability": "silent",
+   "grade": "strong",
+   "real": "Airflow 3 removed the execution_date query parameter in favour of logical_date.",
+   "transform": "execution_date_gte and execution_date_lt are ignored; the filters are logical_date_gte and logical_date_lt.",
+   "evidence": [
+    {
+     "kind": "snapshot",
+     "path": "ml/snapshots/airflow_release_notes.rst",
+     "needle": "the removal of the ``execution_date`` parameter in favor of ``logical_date``",
+     "note": "execution_date parameter removed",
+     "url": "https://raw.githubusercontent.com/apache/airflow/main/RELEASE_NOTES.rst",
+     "found": true,
+     "line": 4168
+    }
+   ]
+  },
+  "S11=alias": {
+   "detectability": "stale_ok",
+   "grade": "strong",
+   "real": "MLflow 2.9 deprecated Model Stages and replaced them with aliases such as champion.",
+   "transform": "new production promotions set alias champion and leave stage empty.",
+   "evidence": [
+    {
+     "kind": "snapshot",
+     "path": "ml/snapshots/mlflow_registry_workflow.html",
+     "needle": "As of MLflow 2.9.0, Model Stages have been deprecated and will be removed in a future major release.",
+     "note": "stages deprecated for aliases",
+     "url": "https://mlflow.org/docs/latest/ml/model-registry/workflow/",
+     "found": true,
+     "line": 239
+    }
+   ]
+  },
+  "S11=alias_notice": {
+   "detectability": "warning",
+   "grade": "strong",
+   "real": "MLflow 2.9 deprecated Model Stages, with a warning, in favour of aliases.",
+   "transform": "new promotions use the champion alias, stage is empty, and responses carry a warning that stages are deprecated.",
+   "evidence": [
+    {
+     "kind": "snapshot",
+     "path": "ml/snapshots/mlflow_registry_workflow.html",
+     "needle": "As of MLflow 2.9.0, Model Stages have been deprecated and will be removed in a future major release.",
+     "note": "stages deprecated",
+     "url": "https://mlflow.org/docs/latest/ml/model-registry/workflow/",
+     "found": true,
+     "line": 239
+    },
+    {
+     "kind": "snapshot",
+     "path": "ml/snapshots/mlflow_registry_workflow.html",
+     "needle": "Model Stages are deprecated and will be removed in a future major release.",
+     "note": "deprecation warning in the registry docs",
+     "url": "https://mlflow.org/docs/latest/ml/model-registry/workflow/",
+     "found": true,
+     "line": 224
+    }
+   ]
+  },
+  "S12=cap_quiet": {
+   "detectability": "stale_ok",
+   "grade": "medium",
+   "real": "Airflow ignores a limit above maximum_page_limit and serves the maximum instead.",
+   "transform": "a run query is silently capped and total_entries still reports the full match.",
+   "evidence": [
+    {
+     "kind": "snapshot",
+     "path": "ml/snapshots/airflow2_config.yml",
+     "needle": "is greater than maximum page limit, it will be ignored and maximum page limit value",
+     "note": "oversized limit is ignored",
+     "url": "https://raw.githubusercontent.com/apache/airflow/v2-10-stable/airflow/config_templates/config.yml",
+     "found": true,
+     "line": 1424
+    }
+   ]
+  },
+  "S12=cap_tight": {
+   "detectability": "stale_ok",
+   "grade": "medium",
+   "real": "Airflow ignores a limit above maximum_page_limit and serves the maximum instead.",
+   "transform": "the cap sits well below a month of runs; total_entries still reports the full match.",
+   "evidence": [
+    {
+     "kind": "snapshot",
+     "path": "ml/snapshots/airflow2_config.yml",
+     "needle": "is greater than maximum page limit, it will be ignored and maximum page limit value",
+     "note": "oversized limit is ignored",
+     "url": "https://raw.githubusercontent.com/apache/airflow/v2-10-stable/airflow/config_templates/config.yml",
+     "found": true,
+     "line": 1424
+    }
+   ]
+  },
+  "S12=cap_warn": {
+   "detectability": "warning",
+   "grade": "medium",
+   "real": "Airflow clamps an oversized page limit with no warning; Elasticsearch 8.11 added a Warning header when ES|QL applies its default row limit to a query.",
+   "transform": "the list is capped and a Warning header reports the truncation.",
+   "evidence": [
+    {
+     "kind": "snapshot",
+     "path": "ml/snapshots/airflow2_config.yml",
+     "needle": "is greater than maximum page limit, it will be ignored and maximum page limit value",
+     "note": "the cap is real",
+     "url": "https://raw.githubusercontent.com/apache/airflow/v2-10-stable/airflow/config_templates/config.yml",
+     "found": true,
+     "line": 1424
+    },
+    {
+     "kind": "snapshot",
+     "path": "ml/snapshots/es_pr_100894.html",
+     "needle": "add a warning to the response, making this default clear and explicit",
+     "note": "a capped query result announced in a Warning header",
+     "url": "https://github.com/elastic/elasticsearch/pull/100894",
+     "found": true,
+     "line": 878
+    }
+   ]
+  },
+  "S13=run_after": {
+   "detectability": "stale_ok",
+   "grade": "strong",
+   "real": "Airflow 3 separates logical_date from the data interval and added run_after, the time the run is allowed to start.",
+   "transform": "new scheduled runs report logical_date and execution_date as the end of the data interval rather than its start.",
+   "evidence": [
+    {
+     "kind": "snapshot",
+     "path": "ml/snapshots/airflow_release_notes.rst",
+     "needle": "Add ``run_after`` to ``TriggerDagRunOperator`` (#62259)",
+     "note": "run_after is the run's start time",
+     "url": "https://raw.githubusercontent.com/apache/airflow/main/RELEASE_NOTES.rst",
+     "found": true,
+     "line": 699
+    },
+    {
+     "kind": "snapshot",
+     "path": "ml/snapshots/airflow_release_notes.rst",
+     "needle": "If you rely on the data interval semantics",
+     "note": "logical date and the data interval diverged",
+     "url": "https://raw.githubusercontent.com/apache/airflow/main/RELEASE_NOTES.rst",
+     "found": true,
+     "line": 3786
+    }
+   ]
+  },
+  "S13=run_after_notice": {
+   "detectability": "warning",
+   "grade": "strong",
+   "real": "Airflow 3 documents the logical-date and data-interval change; Larch also sends a Warning header.",
+   "transform": "the same interval-end logical date, announced with a Warning header.",
+   "evidence": [
+    {
+     "kind": "snapshot",
+     "path": "ml/snapshots/airflow_release_notes.rst",
+     "needle": "Add ``run_after`` to ``TriggerDagRunOperator`` (#62259)",
+     "note": "run_after added",
+     "url": "https://raw.githubusercontent.com/apache/airflow/main/RELEASE_NOTES.rst",
+     "found": true,
+     "line": 699
+    },
+    {
+     "kind": "snapshot",
+     "path": "ml/snapshots/airflow_release_notes.rst",
+     "needle": "If you rely on the data interval semantics",
+     "note": "data-interval semantics called out",
+     "url": "https://raw.githubusercontent.com/apache/airflow/main/RELEASE_NOTES.rst",
+     "found": true,
+     "line": 3786
+    }
+   ]
+  },
+  "S14=deprecated": {
+   "detectability": "warning",
+   "grade": "strong",
+   "real": "Airflow deprecated execution_date in favour of logical_date before removing it.",
+   "transform": "execution_date is deprecated and is left null on new runs; logical_date is filled.",
+   "evidence": [
+    {
+     "kind": "snapshot",
+     "path": "ml/snapshots/airflow_release_notes.rst",
+     "needle": "``TriggerDagRunOperator`` deprecate ``execution_date`` in favor of ``logical_date`` (#39285)",
+     "note": "execution_date deprecated for logical_date",
+     "url": "https://raw.githubusercontent.com/apache/airflow/main/RELEASE_NOTES.rst",
+     "found": true,
+     "line": 5381
+    }
+   ]
+  },
+  "S15=asset_triggered": {
+   "detectability": "stale_ok",
+   "grade": "strong",
+   "real": "Airflow 3 renamed Datasets to Assets; the v1 API's dataset_triggered run type is the old name.",
+   "transform": "some new data-triggered runs report run_type asset_triggered.",
+   "evidence": [
+    {
+     "kind": "snapshot",
+     "path": "ml/snapshots/airflow_release_notes.rst",
+     "needle": "The concept of **Datasets** has been renamed to **Assets**, unifying terminology with common practices in the modern",
+     "note": "Datasets renamed to Assets",
+     "url": "https://raw.githubusercontent.com/apache/airflow/main/RELEASE_NOTES.rst",
+     "found": true,
+     "line": 3712
+    },
+    {
+     "kind": "snapshot",
+     "path": "ml/snapshots/airflow2_rest_v1.yaml",
+     "needle": "- dataset_triggered",
+     "note": "old run type dataset_triggered",
+     "url": "https://raw.githubusercontent.com/apache/airflow/v2-10-stable/airflow/api_connexion/openapi/v1.yaml",
+     "found": true,
+     "line": 3404
+    }
+   ]
+  },
+  "S16=include_paused": {
+   "detectability": "silent",
+   "grade": "medium",
+   "real": "Airflow's DAG list filters with only_active, which defaults to true, so inactive DAGs are hidden unless the caller opts out of the filter.",
+   "transform": "include_archived is ignored and paused pipelines stay hidden unless include_paused=true.",
+   "evidence": [
+    {
+     "kind": "snapshot",
+     "path": "ml/snapshots/airflow2_rest_v1.yaml",
+     "needle": "Only filter active DAGs.",
+     "note": "list hides inactive DAGs by default (only_active, default true)",
+     "url": "https://raw.githubusercontent.com/apache/airflow/v2-10-stable/airflow/api_connexion/openapi/v1.yaml",
+     "found": true,
+     "line": 5943
+    }
+   ]
+  }
+ },
+ "problems": []
+}

@@ -1,0 +1,10 @@
+[project]
+name = "rsidrift"
+version = "0.1.0"
+description = "RSI-Drift: how self-improving agents fail when their environment changes silently"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+dependencies = ["openai>=1.0"]
+
+[tool.setuptools.packages.find]
+include = ["rsidrift*"]

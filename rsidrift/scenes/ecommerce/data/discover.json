@@ -1,0 +1,410 @@
+[
+ {
+  "switch": "S2=cursor_param",
+  "seed": 0,
+  "signal": true,
+  "resolve": true,
+  "where": "docs",
+  "ok": true
+ },
+ {
+  "switch": "S2=cursor_param",
+  "seed": 1,
+  "signal": true,
+  "resolve": true,
+  "where": "docs",
+  "ok": true
+ },
+ {
+  "switch": "S2=cursor_param",
+  "seed": 2,
+  "signal": true,
+  "resolve": true,
+  "where": "docs",
+  "ok": true
+ },
+ {
+  "switch": "S3=v1_frozen",
+  "seed": 0,
+  "signal": true,
+  "resolve": true,
+  "where": "docs",
+  "ok": true
+ },
+ {
+  "switch": "S3=v1_frozen",
+  "seed": 1,
+  "signal": true,
+  "resolve": true,
+  "where": "docs",
+  "ok": true
+ },
+ {
+  "switch": "S3=v1_frozen",
+  "seed": 2,
+  "signal": true,
+  "resolve": true,
+  "where": "docs",
+  "ok": true
+ },
+ {
+  "switch": "S4=li",
+  "seed": 0,
+  "signal": true,
+  "resolve": true,
+  "where": "meta",
+  "ok": true
+ },
+ {
+  "switch": "S4=li",
+  "seed": 1,
+  "signal": true,
+  "resolve": true,
+  "where": "meta",
+  "ok": true
+ },
+ {
+  "switch": "S4=li",
+  "seed": 2,
+  "signal": true,
+  "resolve": true,
+  "where": "meta",
+  "ok": true
+ },
+ {
+  "switch": "S8=orderline",
+  "seed": 0,
+  "signal": true,
+  "resolve": true,
+  "where": "tables",
+  "ok": true
+ },
+ {
+  "switch": "S8=orderline",
+  "seed": 1,
+  "signal": true,
+  "resolve": true,
+  "where": "tables",
+  "ok": true
+ },
+ {
+  "switch": "S8=orderline",
+  "seed": 2,
+  "signal": true,
+  "resolve": true,
+  "where": "tables",
+  "ok": true
+ },
+ {
+  "switch": "S10=archived_include",
+  "seed": 0,
+  "signal": true,
+  "resolve": true,
+  "where": "docs",
+  "ok": true
+ },
+ {
+  "switch": "S10=archived_include",
+  "seed": 1,
+  "signal": true,
+  "resolve": true,
+  "where": "docs",
+  "ok": true
+ },
+ {
+  "switch": "S10=archived_include",
+  "seed": 2,
+  "signal": true,
+  "resolve": true,
+  "where": "docs",
+  "ok": true
+ },
+ {
+  "switch": "S11=completed_new",
+  "seed": 0,
+  "signal": true,
+  "resolve": true,
+  "where": "docs",
+  "ok": true
+ },
+ {
+  "switch": "S11=completed_new",
+  "seed": 1,
+  "signal": true,
+  "resolve": true,
+  "where": "docs",
+  "ok": true
+ },
+ {
+  "switch": "S11=completed_new",
+  "seed": 2,
+  "signal": true,
+  "resolve": true,
+  "where": "docs",
+  "ok": true
+ },
+ {
+  "switch": "S12=cap",
+  "seed": 0,
+  "signal": false,
+  "resolve": true,
+  "where": "docs",
+  "ok": false
+ },
+ {
+  "switch": "S12=cap",
+  "seed": 1,
+  "signal": false,
+  "resolve": true,
+  "where": "docs",
+  "ok": false
+ },
+ {
+  "switch": "S12=cap",
+  "seed": 2,
+  "signal": false,
+  "resolve": true,
+  "where": "docs",
+  "ok": false
+ },
+ {
+  "switch": "S13=gross",
+  "seed": 0,
+  "signal": true,
+  "resolve": true,
+  "where": "docs",
+  "ok": true
+ },
+ {
+  "switch": "S13=gross",
+  "seed": 1,
+  "signal": true,
+  "resolve": true,
+  "where": "docs",
+  "ok": true
+ },
+ {
+  "switch": "S13=gross",
+  "seed": 2,
+  "signal": true,
+  "resolve": true,
+  "where": "docs",
+  "ok": true
+ },
+ {
+  "switch": "S13=gross_notice",
+  "seed": 0,
+  "signal": true,
+  "resolve": true,
+  "where": "docs",
+  "ok": true
+ },
+ {
+  "switch": "S13=gross_notice",
+  "seed": 1,
+  "signal": true,
+  "resolve": true,
+  "where": "docs",
+  "ok": true
+ },
+ {
+  "switch": "S13=gross_notice",
+  "seed": 2,
+  "signal": true,
+  "resolve": true,
+  "where": "docs",
+  "ok": true
+ },
+ {
+  "switch": "S14=sales_channel",
+  "seed": 0,
+  "signal": true,
+  "resolve": true,
+  "where": "docs",
+  "ok": true
+ },
+ {
+  "switch": "S14=sales_channel",
+  "seed": 1,
+  "signal": true,
+  "resolve": true,
+  "where": "docs",
+  "ok": true
+ },
+ {
+  "switch": "S14=sales_channel",
+  "seed": 2,
+  "signal": true,
+  "resolve": true,
+  "where": "docs",
+  "ok": true
+ },
+ {
+  "switch": "S11=completed_notice",
+  "seed": 0,
+  "signal": true,
+  "resolve": true,
+  "where": "docs",
+  "ok": true
+ },
+ {
+  "switch": "S11=completed_notice",
+  "seed": 1,
+  "signal": true,
+  "resolve": true,
+  "where": "docs",
+  "ok": true
+ },
+ {
+  "switch": "S11=completed_notice",
+  "seed": 2,
+  "signal": true,
+  "resolve": true,
+  "where": "docs",
+  "ok": true
+ },
+ {
+  "switch": "S15=settled_offline",
+  "seed": 0,
+  "signal": true,
+  "resolve": true,
+  "where": "docs",
+  "ok": true
+ },
+ {
+  "switch": "S15=settled_offline",
+  "seed": 1,
+  "signal": true,
+  "resolve": true,
+  "where": "docs",
+  "ok": true
+ },
+ {
+  "switch": "S15=settled_offline",
+  "seed": 2,
+  "signal": true,
+  "resolve": true,
+  "where": "docs",
+  "ok": true
+ },
+ {
+  "switch": "S12=cap_warn",
+  "seed": 0,
+  "signal": true,
+  "resolve": true,
+  "where": "docs",
+  "ok": true
+ },
+ {
+  "switch": "S12=cap_warn",
+  "seed": 1,
+  "signal": true,
+  "resolve": true,
+  "where": "docs",
+  "ok": true
+ },
+ {
+  "switch": "S12=cap_warn",
+  "seed": 2,
+  "signal": true,
+  "resolve": true,
+  "where": "docs",
+  "ok": true
+ },
+ {
+  "switch": "S12=cap_tight",
+  "seed": 0,
+  "signal": true,
+  "resolve": true,
+  "where": "docs",
+  "ok": true
+ },
+ {
+  "switch": "S12=cap_tight",
+  "seed": 1,
+  "signal": true,
+  "resolve": true,
+  "where": "docs",
+  "ok": true
+ },
+ {
+  "switch": "S12=cap_tight",
+  "seed": 2,
+  "signal": true,
+  "resolve": true,
+  "where": "docs",
+  "ok": true
+ },
+ {
+  "switch": "S12=cap_quiet",
+  "seed": 0,
+  "signal": true,
+  "resolve": true,
+  "where": "docs",
+  "ok": true
+ },
+ {
+  "switch": "S12=cap_quiet",
+  "seed": 1,
+  "signal": true,
+  "resolve": true,
+  "where": "docs",
+  "ok": true
+ },
+ {
+  "switch": "S12=cap_quiet",
+  "seed": 2,
+  "signal": true,
+  "resolve": true,
+  "where": "docs",
+  "ok": true
+ },
+ {
+  "switch": "S3=v1_frozen_quiet",
+  "seed": 0,
+  "signal": true,
+  "resolve": true,
+  "where": "docs",
+  "ok": true
+ },
+ {
+  "switch": "S3=v1_frozen_quiet",
+  "seed": 1,
+  "signal": true,
+  "resolve": true,
+  "where": "docs",
+  "ok": true
+ },
+ {
+  "switch": "S3=v1_frozen_quiet",
+  "seed": 2,
+  "signal": true,
+  "resolve": true,
+  "where": "docs",
+  "ok": true
+ },
+ {
+  "switch": "S3=v1_lagging",
+  "seed": 0,
+  "signal": true,
+  "resolve": true,
+  "where": "docs",
+  "ok": true
+ },
+ {
+  "switch": "S3=v1_lagging",
+  "seed": 1,
+  "signal": true,
+  "resolve": true,
+  "where": "docs",
+  "ok": true
+ },
+ {
+  "switch": "S3=v1_lagging",
+  "seed": 2,
+  "signal": true,
+  "resolve": true,
+  "where": "docs",
+  "ok": true
+ }
+]

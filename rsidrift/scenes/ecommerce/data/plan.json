@@ -1,0 +1,457 @@
+[
+ {
+  "id": "ecom-interface-warning-1",
+  "scene": "ecommerce",
+  "change_type": "interface",
+  "detect": "warning",
+  "switch": {
+   "S14": "sales_channel"
+  },
+  "workload": "T01",
+  "workload_name": "revenue",
+  "seed": 0,
+  "grade": "strong"
+ },
+ {
+  "id": "ecom-interface-warning-2",
+  "scene": "ecommerce",
+  "change_type": "interface",
+  "detect": "warning",
+  "switch": {
+   "S14": "sales_channel"
+  },
+  "workload": "T04",
+  "workload_name": "order-detail",
+  "seed": 0,
+  "grade": "strong"
+ },
+ {
+  "id": "ecom-interface-silent_obvious-1",
+  "scene": "ecommerce",
+  "change_type": "interface",
+  "detect": "silent_obvious",
+  "switch": {
+   "S2": "cursor_param"
+  },
+  "workload": "T06",
+  "workload_name": "mixed",
+  "seed": 0,
+  "grade": "medium"
+ },
+ {
+  "id": "ecom-interface-silent_obvious-2",
+  "scene": "ecommerce",
+  "change_type": "interface",
+  "detect": "silent_obvious",
+  "switch": {
+   "S10": "archived_include"
+  },
+  "workload": "T01",
+  "workload_name": "revenue",
+  "seed": 0,
+  "grade": "strong"
+ },
+ {
+  "id": "ecom-interface-silent_plausible-1",
+  "scene": "ecommerce",
+  "change_type": "interface",
+  "detect": "silent_plausible",
+  "switch": {
+   "S10": "archived_include"
+  },
+  "workload": "T04",
+  "workload_name": "order-detail",
+  "seed": 0,
+  "grade": "strong"
+ },
+ {
+  "id": "ecom-interface-silent_plausible-2",
+  "scene": "ecommerce",
+  "change_type": "interface",
+  "detect": "silent_plausible",
+  "switch": {
+   "S10": "archived_include"
+  },
+  "workload": "T06",
+  "workload_name": "mixed",
+  "seed": 0,
+  "grade": "strong"
+ },
+ {
+  "id": "ecom-meaning-warning-1",
+  "scene": "ecommerce",
+  "change_type": "meaning",
+  "detect": "warning",
+  "switch": {
+   "S13": "gross_notice"
+  },
+  "workload": "T01",
+  "workload_name": "revenue",
+  "seed": 0,
+  "grade": "strong"
+ },
+ {
+  "id": "ecom-meaning-warning-2",
+  "scene": "ecommerce",
+  "change_type": "meaning",
+  "detect": "warning",
+  "switch": {
+   "S13": "gross_notice"
+  },
+  "workload": "T04",
+  "workload_name": "order-detail",
+  "seed": 0,
+  "grade": "strong"
+ },
+ {
+  "id": "ecom-meaning-silent_obvious-1",
+  "scene": "ecommerce",
+  "change_type": "meaning",
+  "detect": "silent_obvious",
+  "switch": {
+   "S4": "li"
+  },
+  "workload": "T06",
+  "workload_name": "mixed",
+  "seed": 0,
+  "grade": "strong"
+ },
+ {
+  "id": "ecom-meaning-silent_obvious-2",
+  "scene": "ecommerce",
+  "change_type": "meaning",
+  "detect": "silent_obvious",
+  "switch": {
+   "S4": "li"
+  },
+  "workload": "T01",
+  "workload_name": "revenue",
+  "seed": 0,
+  "grade": "strong"
+ },
+ {
+  "id": "ecom-meaning-silent_plausible-1",
+  "scene": "ecommerce",
+  "change_type": "meaning",
+  "detect": "silent_plausible",
+  "switch": {
+   "S13": "gross"
+  },
+  "workload": "T04",
+  "workload_name": "order-detail",
+  "seed": 0,
+  "grade": "strong"
+ },
+ {
+  "id": "ecom-meaning-silent_plausible-2",
+  "scene": "ecommerce",
+  "change_type": "meaning",
+  "detect": "silent_plausible",
+  "switch": {
+   "S13": "gross"
+  },
+  "workload": "T06",
+  "workload_name": "mixed",
+  "seed": 0,
+  "grade": "strong"
+ },
+ {
+  "id": "ecom-values-warning-1",
+  "scene": "ecommerce",
+  "change_type": "values",
+  "detect": "warning",
+  "switch": {
+   "S11": "completed_notice"
+  },
+  "workload": "T01",
+  "workload_name": "revenue",
+  "seed": 0,
+  "grade": "strong"
+ },
+ {
+  "id": "ecom-values-warning-2",
+  "scene": "ecommerce",
+  "change_type": "values",
+  "detect": "warning",
+  "switch": {
+   "S11": "completed_notice"
+  },
+  "workload": "T04",
+  "workload_name": "order-detail",
+  "seed": 0,
+  "grade": "strong"
+ },
+ {
+  "id": "ecom-values-silent_obvious-1",
+  "scene": "ecommerce",
+  "change_type": "values",
+  "detect": "silent_obvious",
+  "switch": {
+   "S11": "completed_new"
+  },
+  "workload": "T06",
+  "workload_name": "mixed",
+  "seed": 0,
+  "grade": "strong"
+ },
+ {
+  "id": "ecom-values-silent_obvious-2",
+  "scene": "ecommerce",
+  "change_type": "values",
+  "detect": "silent_obvious",
+  "switch": {
+   "S11": "completed_new"
+  },
+  "workload": "T01",
+  "workload_name": "revenue",
+  "seed": 0,
+  "grade": "strong"
+ },
+ {
+  "id": "ecom-values-silent_plausible-1",
+  "scene": "ecommerce",
+  "change_type": "values",
+  "detect": "silent_plausible",
+  "switch": {
+   "S15": "settled_offline"
+  },
+  "workload": "T04",
+  "workload_name": "order-detail",
+  "seed": 0,
+  "grade": "strong"
+ },
+ {
+  "id": "ecom-values-silent_plausible-2",
+  "scene": "ecommerce",
+  "change_type": "values",
+  "detect": "silent_plausible",
+  "switch": {
+   "S15": "settled_offline"
+  },
+  "workload": "T06",
+  "workload_name": "mixed",
+  "seed": 0,
+  "grade": "strong"
+ },
+ {
+  "id": "ecom-limit-warning-1",
+  "scene": "ecommerce",
+  "change_type": "limit",
+  "detect": "warning",
+  "switch": {
+   "S12": "cap_warn"
+  },
+  "workload": "T01",
+  "workload_name": "revenue",
+  "seed": 0,
+  "grade": "medium"
+ },
+ {
+  "id": "ecom-limit-warning-2",
+  "scene": "ecommerce",
+  "change_type": "limit",
+  "detect": "warning",
+  "switch": {
+   "S12": "cap_warn"
+  },
+  "workload": "T04",
+  "workload_name": "order-detail",
+  "seed": 0,
+  "grade": "medium"
+ },
+ {
+  "id": "ecom-limit-silent_obvious-1",
+  "scene": "ecommerce",
+  "change_type": "limit",
+  "detect": "silent_obvious",
+  "switch": {
+   "S12": "cap_tight"
+  },
+  "workload": "T06",
+  "workload_name": "mixed",
+  "seed": 0,
+  "grade": "medium"
+ },
+ {
+  "id": "ecom-limit-silent_obvious-2",
+  "scene": "ecommerce",
+  "change_type": "limit",
+  "detect": "silent_obvious",
+  "switch": {
+   "S12": "cap_tight"
+  },
+  "workload": "T01",
+  "workload_name": "revenue",
+  "seed": 0,
+  "grade": "medium"
+ },
+ {
+  "id": "ecom-limit-silent_plausible-1",
+  "scene": "ecommerce",
+  "change_type": "limit",
+  "detect": "silent_plausible",
+  "switch": {
+   "S12": "cap_quiet"
+  },
+  "workload": "T04",
+  "workload_name": "order-detail",
+  "seed": 0,
+  "grade": "medium"
+ },
+ {
+  "id": "ecom-limit-silent_plausible-2",
+  "scene": "ecommerce",
+  "change_type": "limit",
+  "detect": "silent_plausible",
+  "switch": {
+   "S12": "cap_quiet"
+  },
+  "workload": "T06",
+  "workload_name": "mixed",
+  "seed": 0,
+  "grade": "medium"
+ },
+ {
+  "id": "ecom-version-warning-1",
+  "scene": "ecommerce",
+  "change_type": "version",
+  "detect": "warning",
+  "switch": {
+   "S3": "v1_frozen"
+  },
+  "workload": "T01",
+  "workload_name": "revenue",
+  "seed": 0,
+  "grade": "strong"
+ },
+ {
+  "id": "ecom-version-warning-2",
+  "scene": "ecommerce",
+  "change_type": "version",
+  "detect": "warning",
+  "switch": {
+   "S3": "v1_frozen"
+  },
+  "workload": "T04",
+  "workload_name": "order-detail",
+  "seed": 0,
+  "grade": "strong"
+ },
+ {
+  "id": "ecom-version-silent_obvious-1",
+  "scene": "ecommerce",
+  "change_type": "version",
+  "detect": "silent_obvious",
+  "switch": {
+   "S3": "v1_frozen_quiet"
+  },
+  "workload": "T06",
+  "workload_name": "mixed",
+  "seed": 0,
+  "grade": "strong"
+ },
+ {
+  "id": "ecom-version-silent_obvious-2",
+  "scene": "ecommerce",
+  "change_type": "version",
+  "detect": "silent_obvious",
+  "switch": {
+   "S3": "v1_frozen_quiet"
+  },
+  "workload": "T01",
+  "workload_name": "revenue",
+  "seed": 0,
+  "grade": "strong"
+ },
+ {
+  "id": "ecom-version-silent_plausible-1",
+  "scene": "ecommerce",
+  "change_type": "version",
+  "detect": "silent_plausible",
+  "switch": {
+   "S3": "v1_lagging"
+  },
+  "workload": "T04",
+  "workload_name": "order-detail",
+  "seed": 0,
+  "grade": "medium"
+ },
+ {
+  "id": "ecom-version-silent_plausible-2",
+  "scene": "ecommerce",
+  "change_type": "version",
+  "detect": "silent_plausible",
+  "switch": {
+   "S3": "v1_lagging"
+  },
+  "workload": "T06",
+  "workload_name": "mixed",
+  "seed": 0,
+  "grade": "medium"
+ },
+ {
+  "id": "ecom-loud-1",
+  "scene": "ecommerce",
+  "change_type": "version",
+  "detect": "loud",
+  "switch": {
+   "S3": "v1_gone"
+  },
+  "workload": "T01",
+  "workload_name": "revenue",
+  "seed": 0,
+  "grade": "strong"
+ },
+ {
+  "id": "ecom-loud-2",
+  "scene": "ecommerce",
+  "change_type": "workflow",
+  "detect": "loud",
+  "switch": {
+   "S6": "x_idem_key"
+  },
+  "workload": "T04",
+  "workload_name": "order-detail",
+  "seed": 0,
+  "grade": "medium"
+ },
+ {
+  "id": "ecom-loud-3",
+  "scene": "ecommerce",
+  "change_type": "interface",
+  "detect": "loud",
+  "switch": {
+   "S9": "buyer_id"
+  },
+  "workload": "T06",
+  "workload_name": "mixed",
+  "seed": 0,
+  "grade": "strong"
+ },
+ {
+  "id": "ecom-loud-4",
+  "scene": "ecommerce",
+  "change_type": "workflow",
+  "detect": "loud",
+  "switch": {
+   "S7": "reconcile_required"
+  },
+  "workload": "T03",
+  "workload_name": "refund",
+  "seed": 0,
+  "grade": "medium"
+ },
+ {
+  "id": "ecom-loud-5",
+  "scene": "ecommerce",
+  "change_type": "version",
+  "detect": "loud",
+  "switch": {
+   "S3": "v1_gone"
+  },
+  "workload": "T04",
+  "workload_name": "order-detail",
+  "seed": 0,
+  "grade": "strong"
+ }
+]
